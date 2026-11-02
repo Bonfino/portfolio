@@ -1,4 +1,6 @@
 ---
+import SectionHeading from "./SectionHeading.astro";
+
 const skills = [
   {
     category: "Core",
@@ -16,7 +18,6 @@ const skills = [
     items: [
       { name: "HTML", icon: "html" },
       { name: "CSS", icon: "css" },
-      { name: "JavaScript", icon: "js" },
       { name: "React", icon: "react" },
       { name: "Tailwind CSS", icon: "tailwind" },
       { name: "Bootstrap", icon: "bootstrap" },
@@ -24,63 +25,62 @@ const skills = [
     ],
   },
   {
-    category: "DevOps Tools",
+    category: "Tools & DevOps",
     items: [
       { name: "Git", icon: "git" },
       { name: "Docker", icon: "docker" },
       { name: "GitHub Actions", icon: "githubactions" },
       { name: "Postman", icon: "postman" },
       { name: "Vite", icon: "vite" },
-      { name: "Maven", icon: "maven" },
+      { name: "Linux", icon: "linux" },
     ],
   },
   {
     category: "Additional",
     items: [
       { name: "C# / .NET", icon: "cs" },
-      { name: "Java Spring Boot", icon: "spring" },
+      { name: "LINQ", icon: "cs" },
+      { name: "Java / Spring Boot", icon: "spring" },
       { name: "C / C++", icon: "cpp" },
       { name: "MongoDB", icon: "mongodb" },
       { name: "Redis", icon: "redis" },
-      { name: "LaTeX", icon: "latex" },
     ],
   },
 ];
 ---
 
-<section id="skills" class="container mx-auto py-16 px-4">
-  <div class="flex flex-col gap-10">
-    <h2 class="text-2xl font-medium tracking-widest uppercase text-white">
-      Skills
-    </h2>
+<section
+  id="skills"
+  class="border-t border-divider px-6 sm:px-10 lg:px-16 py-20"
+>
+  <SectionHeading index="04" label="Technology & tools" title="Skills" />
 
-    <div
-      class="border border-[#2a2a2a] bg-[#121212] rounded-lg divide-x divide-[#2a2a2a] grid grid-cols-2 md:grid-cols-4"
-    >
-      {
-        skills.map((group) => (
-          <div class="flex flex-col gap-4 p-6">
-            <div class="flex flex-col gap-3">
-              <span class="text-xs font-medium tracking-widest uppercase text-[#8c8c8c]">
-                {group.category}
-              </span>
-              <hr class="border-[#2a2a2a]" />
-            </div>
-            <ul class="flex flex-col gap-3">
-              {group.items.map((skill) => (
-                <li class="flex items-center gap-2.5 text-base font-light text-[#F8F8F8]">
-                  <img
-                    src={`https://skillicons.dev/icons?i=${skill.icon}&theme=dark`}
-                    alt={skill.name}
-                    class="size-5"
-                  />
-                  {skill.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
+  <div class="grid grid-cols-2 border-y border-divider lg:grid-cols-4">
+    {
+      skills.map((group, index) => (
+        <div class="border-r border-divider p-4 sm:p-6">
+          <h3 class="text-xs font-bold tracking-widest text-muted uppercase">
+            0{index + 1} / {group.category}
+          </h3>
+
+          <ul class="mt-6 flex list-none flex-col gap-3 text-sm">
+            {group.items.map((skill) => (
+              <li class="flex items-center gap-2.5">
+                <img
+                  class="shrink-0"
+                  src={`https://skillicons.dev/icons?i=${skill.icon}&theme=dark`}
+                  width="20"
+                  height="20"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                {skill.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </div>
 </section>

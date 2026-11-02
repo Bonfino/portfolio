@@ -1,53 +1,69 @@
 ---
+import SectionHeading from "./SectionHeading.astro";
 const projects = [
   {
     title: "TST Media Management",
     subtitle: "WordPress Plugin",
+    image: "/media-cleaner.png",
     tags: ["PHP", "JavaScript", "SQL", "AJAX", "WP-CLI"],
     descriptions: [
-      'Engineered a <span class="text-[#F8F8F8]">WordPress media-management plugin</span> for sites containing <span class="text-[#F8F8F8]">8,000+ images</span>, detecting and safely managing unused assets across <span class="text-[#F8F8F8]">ACF, WooCommerce, Gutenberg, and Polylang</span> content.',
-      'Designed a <span class="text-[#F8F8F8]">four-stage batch-scanning</span> architecture for shared-hosting environments, including recursive analysis of serialized data structures.',
-      'Implemented a <span class="text-[#F8F8F8]">virtual-folder workflow</span>, reversible trash system, and <span class="text-[#F8F8F8]">WP-CLI ZIP export</span> to support safer cleanup and recovery.'
-    ]
+      'Engineered a <span class="text-foreground">WordPress media-management plugin</span> for sites containing <span class="text-foreground">8,000+ images</span>, detecting and safely managing unused assets across <span class="text-foreground">ACF, WooCommerce, Gutenberg, and Polylang</span> content.',
+      'Designed a <span class="text-foreground">four-stage batch-scanning</span> architecture for shared-hosting environments, including recursive analysis of serialized data structures.',
+      'Implemented a <span class="text-foreground">virtual-folder workflow</span>, reversible trash system, and <span class="text-foreground">WP-CLI ZIP export</span> to support safer cleanup and recovery.',
+    ],
   },
 ];
 ---
 
-<section id="projects" class="container mx-auto py-16 px-4">
-  <div class="flex flex-col gap-10">
-    <h2 class="text-2xl font-medium tracking-widest uppercase text-white">
-      Projects
-    </h2>
-
-    <div class="flex flex-col gap-10">
-      {projects.map((project) => (
-        <div class="flex flex-col gap-3">
-          <div class="flex items-baseline justify-between gap-4 flex-wrap">
-            <div class="flex items-baseline gap-2 flex-wrap">
-              <span class="text-xl text-[#F8F8F8] font-medium">{project.title}</span>
-              {project.subtitle && (
-                <span class="text-sm text-[#8c8c8c] font-light italic">— {project.subtitle}</span>
-              )}
-            </div>
-            <div class="flex gap-2 flex-wrap justify-end">
-              {project.tags.map((tag) => (
-                <span class="text-xs text-[#8c8c8c] font-light border border-[#2a2a2a] bg-[#121212] rounded-full px-2.5 py-0.5">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-1.5">
+<section
+  id="projects"
+  class="border-t border-divider px-6 sm:px-10 lg:px-16 py-20"
+>
+  <SectionHeading index="03" label="Featured engineering" title="Projects" />
+  {projects.map((project) => (
+    <article class="border-t border-divider py-6">
+      <div class="grid grid-cols-1 gap-10 sm:grid-cols-2">
+        <div>
+          <p class="text-xs font-bold tracking-widest text-muted uppercase">
+            001 / {project.subtitle}
+          </p>
+          <h3 class="my-6 text-3xl sm:text-4xl lg:text-6xl leading-none font-bold tracking-tighter uppercase">
+            {project.title}
+          </h3>
+          <div class="flex flex-col gap-3">
             {project.descriptions.map((desc) => (
-              <p 
-                class="text-lg font-light text-[#8c8c8c] leading-relaxed pl-3 border-l border-[#2a2a2a]"
+              <p
+                class="text-base lg:text-lg leading-relaxed font-light text-muted"
                 set:html={desc}
               />
             ))}
           </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span class="rounded-full border border-divider px-3 py-2 text-xs text-muted">
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
+        <a
+          href={project.image}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View full-size screenshot of ${project.title}`}
+          class="block self-start overflow-hidden rounded-lg border border-divider bg-surface"
+        >
+          <img
+            src={project.image}
+            alt="TST Media Management: WordPress media scanning results and unused image management."
+            width="1280"
+            height="871"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full"
+          />
+        </a>
+      </div>
+    </article>
+  ))}
 </section>

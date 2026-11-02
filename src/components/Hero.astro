@@ -34,34 +34,41 @@ const socials = [
 ];
 ---
 
-<section id="header">
-  <div class="flex max-w-2xl flex-col items-start gap-4 py-16 px-4">
-    <div class="flex items-center gap-4">
-      <img
-        src="/propic.webp"
-        alt="profile picture"
-        class="rounded-full size-20"
-      />
-      <div class="flex flex-col">
-        <h1
-          class="m-0 w-fit md:text-7xl text-4xl font-bold bg-[linear-gradient(135deg,#fcfc88,#95c9db,#9da7d2,#ffffff,#273054)]
-            bg-[length:300%_300%] bg-clip-text text-transparent animate-[gradient-shift_20s_ease-in-out_infinite]"
-        >
-          Alessio Pinto
-        </h1>
-        <h2 class="text-2xl font-normal text-[#9f9fa9]">
+<section
+  id="header"
+  class="px-6 flex justify-center items-center sm:px-10 lg:px-16 pt-16 sm:pt-20 pb-20 sm:pb-24"
+>
+  <div class="mt-12 gap-12 lg:grid-cols-12 xl:gap-20">
+    <h1 class="min-w-0 text-6xl sm:text-8xl xl:text-9xl leading-none flex flex-wrap items-center gap-4 sm:gap-6 font-extrabold tracking-tighter lg:col-span-7">
+      <span>ALESSIO</span>
+      <span class="inline-block bg-white text-black">PINTO</span>
+    </h1>
+    <div class="flex min-w-0 flex-col items-start gap-8 lg:col-span-5">
+      <div>
+        <h3 class="text-2xl lg:text-3xl font-semibold tracking-tight">
           Junior Full Stack Developer
-        </h2>
+        </h3>
+        <p class="mt-4 max-w-xl text-base sm:text-lg lg:text-xl leading-relaxed font-light text-muted">
+          I'm Alessio, a {age}-year-old{" "}
+          <span class="text-foreground">Junior Full Stack Developer</span> from
+          Genoa, Italy. I build and maintain{" "}
+          <span class="text-foreground">PHP & JavaScript</span> web
+          applications, custom <span class="text-foreground">WordPress</span>{" "}
+          solutions, and scalable <span class="text-foreground">REST APIs</span>
+          .
+        </p>
+        <div class="mt-6 flex flex-wrap gap-5">
+          {socials.map((s) => (
+            <SocialLink {...s} />
+          ))}
+        </div>
       </div>
-    </div>
-
-    <p class="text-xl font-light text-[#8c8c8c] leading-relaxed mt-2">
-      I'm Alessio, a {age}-year-old <span class="text-[#F8F8F8]">Junior Full Stack Developer</span> from Genoa, Italy.
-      I build and maintain <span class="text-[#F8F8F8]">PHP & JavaScript</span> web applications,
-      custom <span class="text-[#F8F8F8]">WordPress</span> solutions, and scalable <span class="text-[#F8F8F8]">REST APIs</span>.
-    </p>
-    <div class="flex gap-2">
-      {socials.map((s) => <SocialLink {...s} />)}
+      <a
+        href="#projects"
+        class="inline-block rounded-full border border-muted px-6 py-4 text-xs font-bold tracking-wider whitespace-nowrap uppercase"
+      >
+        Explore work ↘
+      </a>
     </div>
   </div>
 </section>

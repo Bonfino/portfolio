@@ -23,3 +23,7 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 package-lock.json
+
+# Local verification runtime and artifacts
+.tools/
+artifacts/

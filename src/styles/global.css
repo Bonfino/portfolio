@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", sans-serif;
+  --color-foreground: #f8f8f8;
+  --color-muted: #8c8c8c;
+  --color-accent: #95c9db;
+  --color-page: #0a0a0a;
+  --color-surface: #121212;
+  --color-divider: #2a2a2a;
+}
+
+/* Shared text treatment used by the hero. */
+.text-gradient {
+  background-image: linear-gradient(
+    135deg,
+    #fcfc88,
+    #95c9db,
+    #9da7d2,
+    #ffffff,
+    #273054
+  );
+}
+
+@layer base {
+  a {
+    @apply hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-6;
+  }
+}
