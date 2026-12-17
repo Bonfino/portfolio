@@ -52,7 +52,7 @@ const projects: Project[] = [
   {projects.map((project, index) => (
     <article class="border-t border-divider py-6">
       <div class="grid grid-cols-1 gap-10 sm:grid-cols-2">
-        <div>
+        <div data-reveal>
           <p class="text-xs font-bold tracking-widest text-muted uppercase">
             {String(index + 1).padStart(3, "0")} / {project.subtitle}
           </p>
@@ -77,6 +77,8 @@ const projects: Project[] = [
         </div>
         {project.image && (
           <a
+            data-reveal
+            style="--reveal-delay: 150ms"
             href={project.image.src}
             target="_blank"
             rel="noopener noreferrer"
